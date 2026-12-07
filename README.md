@@ -16,13 +16,13 @@ Use uv to setup the python environment:
 uv sync
 ```
 
-Next, run a local model with Ollama. As of Dec 2026, I recommend something like []. Everything else is overkill and not worth it (or is it?).
+Next, run a local model with Ollama. As of Dec 2026, I recommend something like [llama3.2:latest](https://ollama.com/library/llama3.2) (2 GB) or [qwen3.5:4b](https://ollama.com/library/qwen3.5) (3.3 GB), but it also runs easily with [qwen2.5:1.5b](https://ollama.com/library/qwen2.5) (1 GB), though results are not too great. Everything else is overkill and not worth it (or is it?).
 
 1. Ensure Ollama is running with `sudo systemctl status ollama`. If not, use `ollama serve` to start it.
-2. Pull a model, run it and test if it works with:
+2. Pull a model (only on first pull) with `ollama pull <your_model>`
+3. Run the pulled model and test if it works with:
 
 ```shell
-ollama pull <your_model>
 ollama run <your_model> "Say hello"
 ```
 
@@ -33,12 +33,14 @@ It is now available at `localhost:11434`. Congrats, you now have a local LLM!
 ## Usage
 
 ```shell
-uv run python goose-notes.py -n 25
+uv run goose-notes.py -n 25 -o NotepadMessages --model llama3.2
 ```
 
 | Option | Default | Description |
 |---|---|---|
 | `-n`, `--count` | 10 | Number of notes to generate |
+| `-o`, `--out` | `NotepadMessages` | Output folder |
+| `--model` | `llama3.2` | Local Ollama model (must be installed, cloud models are rejected) |
 
 ## Installing the notes
 
